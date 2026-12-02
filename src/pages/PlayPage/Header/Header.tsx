@@ -44,6 +44,7 @@ export const Header = ({ activeTab, userInfo }: Props) => {
       } else {
         setIsFullScreen(false);
       }
+      SoundFunctions.fixedVolumeSound("play", "toggle_screen", 0.5);
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -57,7 +58,7 @@ export const Header = ({ activeTab, userInfo }: Props) => {
 
   const toggleFullscreen = () => {
     SoundFunctions.PlaySound_Play("btn_click_v2");
-    SoundFunctions.fixedVolumeSound("play", "toggle_screen", 0.5);
+    // SoundFunctions.fixedVolumeSound("play", "toggle_screen", 0.5);
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen().catch((err) => {
         console.error(

@@ -152,8 +152,7 @@ export const SoundsPlayer = () => {
       audio.currentTime = 0;
       const finalVolume = Math.max(
         0,
-        Math.min(1, 0.4 * volume_ref.current.game_background_music_volume),
-        Math.min(1, 0.5 * volume_ref.current.game_background_music_volume),
+        Math.min(1, 0.250 * volume_ref.current.game_background_music_volume),
       );
       audio.volume = finalVolume;
 

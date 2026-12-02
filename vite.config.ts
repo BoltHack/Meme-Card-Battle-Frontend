@@ -13,10 +13,11 @@ import api from "./src/api/api";
 export default defineConfig({
   plugins: [react()],
   server: {
+    // host: true,
     // port: 5173,
     allowedHosts: true,
     // hmr: {
-    //   clientPort: 5173,
+    //   clientPort: 443,
     // },
     proxy: {
       "/socket.io": {
