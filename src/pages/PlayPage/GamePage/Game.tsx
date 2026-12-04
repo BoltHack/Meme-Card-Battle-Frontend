@@ -215,7 +215,7 @@ export const GamePage = ({ game_type, game_key }: Props) => {
         if (!cardInfo) return;
         useCardIdRef.current = cardInfo?.id;
 
-        SoundFunctions.fixedVolumeSound("play", "value_change", 0.2);
+        SoundFunctions.fixedVolumeSound("game", "battle_card_selected", 0.2);
         SoundFunctions.PlaySound_Play("btn_click_v6");
         SoundFunctions.fixedVolumeSound("play", "menu_open", 0.1);
 
@@ -256,19 +256,19 @@ export const GamePage = ({ game_type, game_key }: Props) => {
         });
         setSelectCard(initialCardState);
       } else if (type === "close") {
-        SoundFunctions.fixedVolumeSound("play", "value_change", 0.2);
+        SoundFunctions.fixedVolumeSound("game", "battle_card_selected", 0.2);
         SoundFunctions.PlaySound_Play("btn_click_v6");
         SoundFunctions.fixedVolumeSound("play", "menu_close", 0.1);
 
         setSelectCard(initialCardState);
         setIsOpenCardActionsMenu(false);
       } else {
-        setSelectCard(initialCardState);
-        setIsOpenCardActionsMenu(false);
-
-        SoundFunctions.fixedVolumeSound("play", "value_change", 0.2);
+        SoundFunctions.fixedVolumeSound("game", "battle_card_selected", 0.2);
         SoundFunctions.PlaySound_Play("btn_click_v6");
         SoundFunctions.fixedVolumeSound("play", "menu_close", 0.1);
+
+        setSelectCard(initialCardState);
+        setIsOpenCardActionsMenu(false);   
       }
     };
 
@@ -755,7 +755,24 @@ export const GamePage = ({ game_type, game_key }: Props) => {
     requestAnimationFrame(calculateFps);
   })();
 
+  const handleLaserActivation = () => {
+    SoundFunctions.BackgroundMusic_Stop_Game("game_background_music_v2");
+    setTimeout(() => {
+      SoundFunctions.PlaySound_Game("laser_shot_preparation_s1");
+    }, 500);
+    setTimeout(() => {
+      SoundFunctions.PlaySound_Game("laser_shot_s2");
+    }, 1500);
+    setTimeout(() => {
+      SoundFunctions.PlaySound_Game("laser_shot_sound_s3");
+    }, 3000);
+    setTimeout(() => {
+      SoundFunctions.PlaySound_Game("laser_shot_end_s4");
+    }, 6000);
+  };
+
   const handleGameOver = () => {
+    handleLaserActivation();
     setActiveScene(true);
     setTimeout(() => {
       setResultOverlay(true);

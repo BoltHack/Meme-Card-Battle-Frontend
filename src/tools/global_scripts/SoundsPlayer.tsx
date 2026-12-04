@@ -51,6 +51,13 @@ const SOUNDS_MAP_GAME = {
   card_select_v4: getAudioPath_Game("card_select_v4"),
   card_selection: getAudioPath_Game("card_selection"),
 
+  battle_card_selected: getAudioPath_Game("battle_card_selected"),
+
+  laser_shot_preparation_s1: getAudioPath_Game("laser_shot_preparation_s1"),
+  laser_shot_s2: getAudioPath_Game("laser_shot_s2"),
+  laser_shot_sound_s3: getAudioPath_Game("laser_shot_sound_s3"),
+  laser_shot_end_s4: getAudioPath_Game("laser_shot_end_s4"),
+
   error_notification: getAudioPath_Game("error_notification"),
 
   game_background_music: getAudioPath_Game("game_background_music"),
@@ -152,7 +159,7 @@ export const SoundsPlayer = () => {
       audio.currentTime = 0;
       const finalVolume = Math.max(
         0,
-        Math.min(1, 0.250 * volume_ref.current.game_background_music_volume),
+        Math.min(1, 0.22 * volume_ref.current.game_background_music_volume),
       );
       audio.volume = finalVolume;
 
@@ -272,42 +279,6 @@ export const SoundsPlayer = () => {
       SoundFunctions.fixedVolumeSound = () => {};
     };
   }, []);
-
-  // useEffect(() => {
-  //   SoundFunctions.GameBackgroundMusic = () => {
-  //     const audio = audioCache[BG_MUSIC_KEY];
-
-  //     console.log("audio", audio);
-
-  //     if (audio && audio.paused) {
-  //       // const settings = JSON.parse(localStorage.getItem("settings") || "{}");
-  //       // audio.volume = settings?.sounds?.game_background_music_volume ?? 1;
-  //       audio.volume = 0.2;
-
-  //       audio.play().catch((err) => {
-  //         console.error("error", err);
-  //       });
-  //     }
-  //   };
-
-  //   return () => {
-  //     SoundFunctions.GameBackgroundMusic = () => {};
-  //   };
-  // }, [BG_MUSIC_KEY]);
-
-  // useEffect(() => {
-  //   SoundFunctions.StopGameBackgroundMusic = () => {
-  //     const audio = audioCache[BG_MUSIC_KEY];
-  //     if (audio) {
-  //       audio.pause();
-  //       audio.currentTime = 0;
-  //     }
-  //   };
-
-  //   return () => {
-  //     SoundFunctions.StopGameBackgroundMusic = () => {};
-  //   };
-  // }, [BG_MUSIC_KEY]);
 
   return null;
 };
