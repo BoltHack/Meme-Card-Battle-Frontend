@@ -178,17 +178,10 @@ export const SoundsPlayer = () => {
   useEffect(() => {
     SoundFunctions.BackgroundMusic_Stop_Game = (path: SoundName_Game) => {
       const audio = audioPoolRef.current[path];
-
       if (audio) {
         audio.pause();
         audio.currentTime = 0;
       }
-
-      audio.play().catch((err) => {
-        if (err.name !== "AbortError") {
-          console.error("Ошибка звука:", err);
-        }
-      });
     };
 
     return () => {
