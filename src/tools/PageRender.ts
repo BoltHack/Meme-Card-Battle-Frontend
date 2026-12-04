@@ -53,11 +53,12 @@ export default function usePageRender<T extends Record<string, any>>(
   useEffect(() => {
     if (!isEnabled || !url) return;
 
+    const active_tab = sessionStorage.getItem("active_tab");
+
     const active_session = sessionStorage.getItem("active_session");
     const active_session_cookies = Cookies.get("active_session");
 
-    if (!active_session && !active_session_cookies) {
-      // setLoading(true);
+    if (!active_session && !active_session_cookies && !active_tab) {
       return;
     }
 
@@ -71,8 +72,10 @@ export default function usePageRender<T extends Record<string, any>>(
       .then((response) => {
         setData(response.data);
         setError(null);
-        if (window.location.pathname !== "/play") {
+        if (window.location.pathname === "/play") {
           sessionStorage.setItem("active_tab", "play:main");
+        } else {
+          sessionStorage.removeItem("active_tab");
         }
         setLoading(false);
         console.log("trigger", trigger);
