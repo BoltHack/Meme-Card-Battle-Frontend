@@ -162,7 +162,8 @@ export const MainPage = ({ title }: TitleSettings) => {
               Как играть?
             </Link> */}
             <a
-              href="http://localhost:3000/download/windows"
+              // href="http://localhost:3000/download/windows"
+              href="https://github.com/BoltHack/Meme-Card-Battle-App/releases/latest/download/latest.json"
               target="_blank"
               download
               className={`${styles["btn"]} ${styles["btn-secondary"]}`}

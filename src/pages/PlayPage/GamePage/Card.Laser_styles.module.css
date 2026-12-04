@@ -50,7 +50,7 @@
 }
 
 .laser-scene.active {
-  animation: screenShake 6.5s ease-in-out forwards;
+  animation: screenShake 8s ease-in-out forwards;
 }
 
 .sky-glow {
@@ -70,7 +70,7 @@
   opacity: 0;
 }
 .laser-scene.active .sky-glow {
-  animation: skyGlowAnim 6.5s ease-in-out forwards;
+  animation: skyGlowAnim 8s ease-in-out forwards;
 }
 
 .laser-beam {
@@ -99,7 +99,7 @@
   opacity: 0;
 }
 .laser-scene.active .laser-beam {
-  animation: laserStrike 6.5s cubic-bezier(0.15, 0.85, 0.3, 1) forwards;
+  animation: laserStrike 8s cubic-bezier(0.15, 0.85, 0.3, 1) forwards;
 }
 
 .impact-zone {
@@ -133,7 +133,7 @@
   pointer-events: none;
 }
 .laser-scene.active .impact-flash {
-  animation: flashFullScreen 6.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation: flashFullScreen 8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
 .impact-wave {
@@ -148,7 +148,7 @@
   opacity: 0;
 }
 .laser-scene.active .impact-wave {
-  animation: waveAnim 6.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+  animation: waveAnim 8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
 }
 
 .result-overlay {

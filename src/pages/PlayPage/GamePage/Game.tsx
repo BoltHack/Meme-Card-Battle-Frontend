@@ -215,9 +215,9 @@ export const GamePage = ({ game_type, game_key }: Props) => {
         if (!cardInfo) return;
         useCardIdRef.current = cardInfo?.id;
 
-        SoundFunctions.fixedVolumeSound("game", "battle_card_selected", 0.2);
+        SoundFunctions.fixedVolumeSound("game", "battle_card_select_menu", 0.2);
         SoundFunctions.PlaySound_Play("btn_click_v6");
-        SoundFunctions.fixedVolumeSound("play", "menu_open", 0.1);
+        SoundFunctions.fixedVolumeSound("play", "menu_open", 0.3);
 
         setSelectCard({
           menu_id: cardInfo.id,
@@ -235,6 +235,7 @@ export const GamePage = ({ game_type, game_key }: Props) => {
         const useCardId = useCardIdRef.current;
         if (activePlayerCard === useCardId || !useCardId) return;
 
+        SoundFunctions.fixedVolumeSound("game", "battle_card_select_menu", 0.2);
         SoundFunctions.PlaySound_Play("btn_click_v6");
         SoundFunctions.PlaySound_Game("card_select_v4");
 
@@ -256,16 +257,16 @@ export const GamePage = ({ game_type, game_key }: Props) => {
         });
         setSelectCard(initialCardState);
       } else if (type === "close") {
-        SoundFunctions.fixedVolumeSound("game", "battle_card_selected", 0.2);
+        SoundFunctions.fixedVolumeSound("game", "battle_card_select_menu", 0.2);
         SoundFunctions.PlaySound_Play("btn_click_v6");
-        SoundFunctions.fixedVolumeSound("play", "menu_close", 0.1);
+        SoundFunctions.fixedVolumeSound("play", "menu_close_v2", 0.3);
 
         setSelectCard(initialCardState);
         setIsOpenCardActionsMenu(false);
       } else {
-        SoundFunctions.fixedVolumeSound("game", "battle_card_selected", 0.2);
+        SoundFunctions.fixedVolumeSound("game", "battle_card_select_menu", 0.2);
         SoundFunctions.PlaySound_Play("btn_click_v6");
-        SoundFunctions.fixedVolumeSound("play", "menu_close", 0.1);
+        SoundFunctions.fixedVolumeSound("play", "menu_close_v2", 0.3);
 
         setSelectCard(initialCardState);
         setIsOpenCardActionsMenu(false);   
@@ -757,9 +758,7 @@ export const GamePage = ({ game_type, game_key }: Props) => {
 
   const handleLaserActivation = () => {
     SoundFunctions.BackgroundMusic_Stop_Game("game_background_music_v2");
-    setTimeout(() => {
-      SoundFunctions.PlaySound_Game("laser_shot_preparation_s1");
-    }, 500);
+    SoundFunctions.PlaySound_Game("laser_shot_preparation_s1");
     setTimeout(() => {
       SoundFunctions.PlaySound_Game("laser_shot_s2");
     }, 1500);

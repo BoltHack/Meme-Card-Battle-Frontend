@@ -51,7 +51,7 @@ const SOUNDS_MAP_GAME = {
   card_select_v4: getAudioPath_Game("card_select_v4"),
   card_selection: getAudioPath_Game("card_selection"),
 
-  battle_card_selected: getAudioPath_Game("battle_card_selected"),
+  battle_card_select_menu: getAudioPath_Game("battle_card_select_menu"),
 
   laser_shot_preparation_s1: getAudioPath_Game("laser_shot_preparation_s1"),
   laser_shot_s2: getAudioPath_Game("laser_shot_s2"),
