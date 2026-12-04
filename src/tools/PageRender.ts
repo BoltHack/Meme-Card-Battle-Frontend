@@ -88,10 +88,7 @@ export default function usePageRender<T extends Record<string, any>>(
           return;
         }
 
-        setLoading(false);
-
-        const errorMessage =
-          err.response?.data?.error || err.message || "Unknown error";
+        const errorMessage = err.response?.data?.error || err.message;
         const status = err.response?.status;
 
         if (status === 401) {
@@ -99,33 +96,39 @@ export default function usePageRender<T extends Record<string, any>>(
             navigate("/auth/sign-in");
           } else {
             setLoading(false);
-            setError({ code: 404, message: "not found." });
+            setError({ code: 404, message: "Страница не найдена." });
           }
           return;
         }
+
         if (status === 403) {
           navigate("/");
           return;
         }
+
+        setLoading(false);
+
         if (status === 404) {
-          setLoading(false);
-          setError({ code: 404, message: errorMessage });
+          setError({ code: 404, message: "Страница не найдена." });
           if (trigger > 0) {
             navigate(0);
           }
           return;
         }
-        if (status) {
-          setLoading(false);
+
+        if (!status || status >= 500) {
           setError({
-            code: status,
-            message: errorMessage,
+            code: status || 502,
+            message:
+              "Сервер временно недоступен. Пожалуйста, повторите попытку позже.",
           });
           return;
         }
-        setError({ code: 505, message: errorMessage });
+        setError({
+          code: status,
+          message: errorMessage || "Произошла ошибка при обработке запроса.",
+        });
         console.error("Ошибка загрузки профиля:", err);
-        setLoading(false);
       });
 
     return () => {
