@@ -492,9 +492,8 @@
   background: radial-gradient(
     circle,
     transparent 30%,
-    /* transparent 100%, */
-    rgba(0, 0, 0, 0.85) 100%
-    /* rgba(35, 10, 60, 0.85) 100% */
+    /* transparent 100%, */ rgba(0, 0, 0, 0.85) 100%
+      /* rgba(35, 10, 60, 0.85) 100% */
   );
   pointer-events: none;
   z-index: 2;
@@ -1085,4 +1084,16 @@
 }
 .game-search-actions button:hover {
   opacity: 0.7;
+}
+
+@media all and (display-mode: fullscreen) {
+  .btn {
+    font-size: 22px;
+    font-weight: 600;
+    width: 280px;
+  }
+  .play-btn {
+    width: 280px;
+    height: 145px;
+  }
 }
