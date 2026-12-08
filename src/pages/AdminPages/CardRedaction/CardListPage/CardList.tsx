@@ -64,10 +64,28 @@ export const CardListPage = () => {
       .catch((err) => console.log("copy error", err));
   };
 
-  // const cardEditMenu = (data: CardPost) => {
-  //   console.log("data", data);
-  //   setEditCardData((prevState) => [...prevState, data]);
-  // };
+  const handleEditCard = async (
+    id: string,
+    e: React.MouseEvent<HTMLButtonElement>,
+  ) => {
+    e.preventDefault();
+
+    adminNavigator.handleChangeTab(`card:edit:id_${id}`);
+
+    // try {
+    //   const response = await axios.post(`/admin/card/${id}/edit`, {
+    //     withCredentials: true,
+    //   });
+
+    //   if (response.status === 200) {
+    //     adminNavigator.handleChangeTab(`card:edit:id_${id}`);
+    //   }
+
+    //   return response.data;
+    // } catch (error) {
+    //   console.log("error", error);
+    // }
+  };
 
   const handleRemoveCard = async (
     id: string,
@@ -259,8 +277,15 @@ export const CardListPage = () => {
       {editCardData.card_id && (
         <div className={styles["menu-wrapper"]}>
           <div className={styles["action-menu"]}>
-            <h2>Удалить карту</h2>
-            <div className={styles["action-options"]}>
+            {/* <h2>Удалить карту</h2> */}
+            <button
+              className={styles["card_id_to_copy"]}
+              onClick={() => copy(editCardData.card_id)}
+            >
+              <h3>Скопировать ID карты</h3>
+            </button>
+            <br />
+            <div className={styles["action-info"]}>
               <div className={CardsDesign_styles["card-3d-wrapper"]}>
                 <div className={CardsDesign_styles["card-inner"]}>
                   <div
@@ -331,23 +356,31 @@ export const CardListPage = () => {
             </div>
             <br />
             <br />
-            <button
-              className={styles["card_id_to_copy"]}
-              onClick={() => copy(editCardData.card_id)}
-            >
-              Скопировать ID карты
-            </button>
-            <br />
-            <div className={styles["action-menu-btn"]}>
-              <button
-                onClick={(e) => handleRemoveCard(editCardData.card_id, e)}
-              >
-                <span>Удалить</span>
-              </button>
-              <button onClick={() => setEditCardData(initialCardState)}>
-                <span>Отмена</span>
-              </button>
+            <div className={styles["action-options"]}>
+              <div className={styles["option-tools"]}>
+                <button
+                  className={styles["option-btn"]}
+                  onClick={(e) => handleEditCard(editCardData.card_id, e)}
+                >
+                  <span>Редактировать</span>
+                </button>
+                <button
+                  className={styles["option-btn"]}
+                  onClick={(e) => handleRemoveCard(editCardData.card_id, e)}
+                >
+                  <span>Удалить</span>
+                </button>
+              </div>
+              <div className={styles["option-tools"]}>
+                <button
+                  className={styles["option-btn"]}
+                  onClick={() => setEditCardData(initialCardState)}
+                >
+                  <span>Отмена</span>
+                </button>
+              </div>
             </div>
+            <br />
             <br />
           </div>
         </div>

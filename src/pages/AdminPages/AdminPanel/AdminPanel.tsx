@@ -45,6 +45,7 @@ import { DocumentsSettingsPage } from "../DocumentsRedaction/DocumentsSettingsPa
 import { CreateDocumentsPage } from "../DocumentsRedaction/CreateDocumentsPage/CreateDocuments.tsx";
 import { DocumentsListPage } from "../DocumentsRedaction/DocumentsListPage/DocumentsList.tsx";
 import { EditDocumentsPage } from "../DocumentsRedaction/EditDocumentsPage/EditDocuments.tsx";
+import { EditCardPage } from "../CardRedaction/EditCardPage/EditCard.tsx";
 
 interface titleSettings {
   title: string;
@@ -70,7 +71,12 @@ const BlogRedaction = [
   "blog:edit",
 ];
 
-const CardRedaction = ["card:settings", "card:list", "card:create"];
+const CardRedaction = [
+  "card:settings",
+  "card:list",
+  "card:create",
+  "card:edit",
+];
 
 const CaseRedaction = [
   "case:settings",
@@ -99,7 +105,9 @@ const DocumentsRedaction = [
 ];
 
 export const adminNavigator = {
-  handleChangeTab: (tab: string) => {},
+  handleChangeTab: (tab: string) => {
+    console.log(tab);
+  },
 };
 
 export const AdminPanelPage = ({ title }: titleSettings) => {
@@ -365,10 +373,7 @@ export const AdminPanelPage = ({ title }: titleSettings) => {
               }}
             >
               <li>
-                <Link
-                  to="/"
-                  className={styles["menu-link"]}
-                >
+                <Link to="/" className={styles["menu-link"]}>
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -399,6 +404,7 @@ export const AdminPanelPage = ({ title }: titleSettings) => {
         {activeTab === CardRedaction[0] && <CardSettingsPage />}
         {activeTab === CardRedaction[1] && <CardListPage />}
         {activeTab === CardRedaction[2] && <CreateCardPage />}
+        {activeTab === CardRedaction[3] && <EditCardPage card_id={edit_id} />}
 
         {activeTab === BlogRedaction[0] && <BlogSettingsPage />}
         {activeTab === BlogRedaction[1] && <BlogListPage />}

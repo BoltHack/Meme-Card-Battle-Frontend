@@ -234,7 +234,7 @@ export const EditBlogPage = ({ blog_id }: IdProps) => {
       // setTimeout(() => getBlogData(cover ?? ""), 100);
 
       return response.data;
-    } catch (error) {
+    } catch (error: any) {
       console.log("error", error);
     }
   };
