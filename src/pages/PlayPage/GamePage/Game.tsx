@@ -269,7 +269,7 @@ export const GamePage = ({ game_type, game_key }: Props) => {
         SoundFunctions.fixedVolumeSound("play", "menu_close_v2", 0.3);
 
         setSelectCard(initialCardState);
-        setIsOpenCardActionsMenu(false);   
+        setIsOpenCardActionsMenu(false);
       }
     };
 
@@ -588,6 +588,8 @@ export const GamePage = ({ game_type, game_key }: Props) => {
     socket.on("game_cards_selected_result", (data) => {
       const { type, gameData } = data;
 
+      const currentPlayersInfo = playersInfoRef.current;
+
       if (type === "timer") {
         if (gameData.timer === 5) {
           SoundFunctions.PlaySound_Game("versus_zoom");
@@ -595,10 +597,24 @@ export const GamePage = ({ game_type, game_key }: Props) => {
         if (gameData.timer === 0) {
           setVersusCards(null);
           setIsVersus(false);
-          if (id === winnerIdRef.current) {
+          if (
+            currentPlayersInfo?.playerInfo?.id === winnerIdRef.current &&
+            currentPlayersInfo?.enemyInfo?.id !== winnerIdRef.current
+          ) {
+            SoundFunctions.fixedVolumeSound("game", "player_damage", 0.8);
             setDamageState("player_damage");
-          } else {
+            SoundFunctions.fixedVolumeSound("game", "battle_damage", 0.4);
+          } else if (
+            currentPlayersInfo?.enemyInfo?.id === winnerIdRef.current &&
+            currentPlayersInfo?.playerInfo?.id !== winnerIdRef.current
+          ) {
+            SoundFunctions.fixedVolumeSound("game", "enemy_damage", 0.8);
             setDamageState("enemy_damage");
+            SoundFunctions.fixedVolumeSound("game", "battle_damage", 0.4);
+          } else {
+            setDamageAnimation(null);
+            SoundFunctions.fixedVolumeSound("game", "battle_damage_draw", 0.8);
+            SoundFunctions.PlaySound_Game("battle_damage_draw_v2");
           }
         }
 
@@ -789,6 +805,18 @@ export const GamePage = ({ game_type, game_key }: Props) => {
       game_key: gameKeyRef.current,
     });
   };
+
+  useEffect(() => {
+    const handleAction = (e: Event) => {
+      if (e.type === "contextmenu") e.preventDefault();
+    };
+
+    window.addEventListener("contextmenu", handleAction);
+
+    return () => {
+      window.removeEventListener("contextmenu", handleAction);
+    };
+  }, []);
 
   if (loading) return <LoadingPage />;
   if (error) {

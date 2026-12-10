@@ -457,15 +457,17 @@ export const PlayPage = () => {
     });
   }, []);
 
-  // useEffect(() => {
-  //   if (!screen_click) return;
+  useEffect(() => {
+    const handleAction = (e: Event) => {
+      if (e.type === "contextmenu") e.preventDefault();
+    };
 
-  //   setTimeout(() => SoundFunctions.backgroundMusic(), 500);
+    window.addEventListener("contextmenu", handleAction);
 
-  //   return () => {
-  //     SoundFunctions.stopBackgroundMusic();
-  //   };
-  // }, [screen_click]);
+    return () => {
+      window.removeEventListener("contextmenu", handleAction);
+    };
+  }, []);
 
   if (loading) return <LoadingPage />;
   if (error) return <ErrorPage error={error} />;

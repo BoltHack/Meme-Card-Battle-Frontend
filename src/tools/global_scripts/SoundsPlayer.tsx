@@ -67,6 +67,12 @@ const SOUNDS_MAP_GAME = {
   ready_btn_click: getAudioPath_Game("ready_btn_click"),
 
   versus_zoom: getAudioPath_Game("versus_zoom"),
+
+  battle_damage: getAudioPath_Game("battle_damage"),
+  battle_damage_draw: getAudioPath_Game("battle_damage_draw"),
+  battle_damage_draw_v2: getAudioPath_Game("battle_damage_draw_v2"),
+  player_damage: getAudioPath_Game("player_damage"),
+  enemy_damage: getAudioPath_Game("enemy_damage"),
 };
 
 type SoundName_Play = keyof typeof SOUNDS_MAP_PLAY;
