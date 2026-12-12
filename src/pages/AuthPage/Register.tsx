@@ -53,13 +53,14 @@ export const RegisterPage = ({
         withCredentials: true,
       });
 
-      const data = response.data;
+      if (response.status === 200) {
+        setLoader(false);
+        toast.success(response.data.success);
+        localStorage.setItem("token", "true");
+        setTimeout(() => navigate(response.data.referer), 1000);
+      }
 
-      console.log("Успешная регистрация!");
-      setLoader(false);
-      toast.success(data.success);
-      localStorage.setItem("token", "true");
-      setTimeout(() => navigate(response.data.referer), 1000);
+      return response.data;
     } catch (err: any) {
       console.log("error", err);
       setLoader(false);

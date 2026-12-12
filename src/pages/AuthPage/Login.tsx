@@ -45,13 +45,14 @@ export const LoginPage = ({
         withCredentials: true,
       });
 
-      const data = response.data;
+      if (response.status === 200) {
+        setLoader(false);
+        toast.success(response.data.success);
+        localStorage.setItem("token", "true");
+        setTimeout(() => navigate(response.data.referer), 1000);
+      }
 
-      console.log("Успешная авторизация!");
-      setLoader(false);
-      toast.success(data.success);
-      localStorage.setItem("token", "true");
-      setTimeout(() => navigate(response.data.referer), 1000);
+      return response.data;
     } catch (err: any) {
       setLoader(false);
       console.log("error", err);
@@ -182,10 +183,9 @@ export const LoginPage = ({
             )}
           </button>
           <hr />
-          {/*<a href="#" className={styles["more-options"]}>Я забыл пароль</a>*/}
           <a
             className={styles["btn-other"]}
-            onClick={() => toast.error("Функция находится в разработке.")}
+            onClick={() => toggleModal("forgetPassword")}
           >
             Я забыл пароль от аккаунта
           </a>

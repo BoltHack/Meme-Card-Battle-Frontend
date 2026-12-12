@@ -10,11 +10,12 @@ import styles from "../AuthPage/Card.Auth.module.css";
 import axios from "axios";
 axios.defaults.withCredentials = true;
 
-import toast from "react-hot-toast";
 import usePageRender from "../../tools/PageRender.ts";
 
 import { ErrorPage } from "../../components/ErrorPage/Error.tsx";
 import { LoadingPage } from "../../components/LoadingPage/Loading.tsx";
+import { ForgetPasswordPage } from "./ForgetPassword.tsx";
+import { AccountRecoveryPage } from "./AccountRecovery.tsx";
 
 interface TitleSettings {
   title: string;
@@ -160,13 +161,13 @@ export const SignInPage = ({ title }: TitleSettings) => {
               {/*</div>*/}
             </div>
 
-            <a
+            {/* <a
               href="#"
               className={styles["more-options"]}
               onClick={() => toast.error("Функция находится в разработке.")}
             >
               Просмотреть другие варианты
-            </a>
+            </a> */}
 
             <p className={styles["terms"]}>
               Продолжая, вы принимаете{" "}
@@ -186,9 +187,9 @@ export const SignInPage = ({ title }: TitleSettings) => {
 
             <button
               className={styles["btn-other"]}
-              onClick={() => toast.error("Функция находится в разработке.")}
+              onClick={() => setModalType("forgetPassword")}
             >
-              Регистрация для команд / клубов
+              Восстановление аккаунта
             </button>
           </div>
         ) : modalType === "login" ? (
@@ -203,6 +204,10 @@ export const SignInPage = ({ title }: TitleSettings) => {
             toggleVisible={toggleVisible}
             passwordVisible={passwordVisible}
           />
+        ) : modalType === "forgetPassword" ? (
+          <ForgetPasswordPage toggleModal={toggleModal} />
+        ) : modalType === "accountRecovery" ? (
+          <AccountRecoveryPage toggleModal={toggleModal} />
         ) : (
           ""
         )}
