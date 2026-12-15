@@ -9,6 +9,7 @@ axios.defaults.withCredentials = true;
 import useContentRender from "../../../../tools/ContentRender.ts";
 import { ErrorPage } from "../../../../components/ErrorPage/Error.tsx";
 import { ContentLoading } from "../../../../components/LoadingPage/ContentLoading.tsx";
+import toast from "react-hot-toast";
 
 interface ItemsPost {
   id: string;
@@ -19,14 +20,17 @@ interface ItemsPost {
 }
 
 import { adminNavigator } from "../../AdminPanel/AdminPanel.tsx";
-import toast from "react-hot-toast";
+import { Pagination } from "../../../../components/Pagination/Pagination.tsx";
 
 export const DocumentsListPage = () => {
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [totalPages, setTotalPages] = useState<number>(1);
+
   const [itemList, setItemList] = useState<ItemsPost[]>([]);
   const [isItemDeleteMenu, setIsItemDeleteMenu] = useState<string | null>(null);
 
   const { contentData, contentLoading, contentError } = useContentRender(
-    `/admin/documents/list`,
+    `/admin/documents/list?page=${currentPage}`,
   );
 
   const handleRemoveItem = async (
@@ -57,7 +61,7 @@ export const DocumentsListPage = () => {
   };
 
   useEffect(() => {
-    if (!contentData || !Array.isArray(contentData.renderData)) {
+    if (!contentData || !Array.isArray(contentData.renderData.documentList)) {
       console.log(
         "Данные еще не загрузились или структура не совпадает:",
         contentData,
@@ -65,9 +69,10 @@ export const DocumentsListPage = () => {
       return;
     }
 
-    console.log("data", contentData);
+    setItemList(contentData.renderData.documentList);
+    setTotalPages(contentData.renderData.totalPages);
 
-    setItemList(contentData.renderData);
+    console.log("data", contentData);
   }, [contentData]);
 
   if (contentLoading) return <ContentLoading />;
@@ -138,6 +143,12 @@ export const DocumentsListPage = () => {
           <p>База данных кейсов пуста.</p>
         )}
       </section>
+
+      <Pagination
+        currentPage={currentPage}
+        setCurrentPage={setCurrentPage}
+        totalPages={totalPages}
+      />
 
       {isItemDeleteMenu !== null && (
         <div className={styles["menu-wrapper"]}>

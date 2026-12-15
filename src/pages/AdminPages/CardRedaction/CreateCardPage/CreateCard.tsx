@@ -29,8 +29,6 @@ interface CardsFormat {
 import { adminNavigator } from "../../AdminPanel/AdminPanel.tsx";
 
 export const CreateCardPage = () => {
-  // const navigate = useNavigate();
-
   const { contentLoading, contentError } =
     useContentRender<PlayerData>(`/admin/card/create`);
 

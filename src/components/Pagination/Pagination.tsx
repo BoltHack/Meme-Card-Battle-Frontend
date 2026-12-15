@@ -13,13 +13,12 @@ interface TitleSettings {
 export const Pagination = ({
   currentPage,
   setCurrentPage,
-
   totalPages,
 }: TitleSettings) => {
-  let maxPagesToShow = 4;
+  let maxPagesToShow: number = 4;
 
   let startPage = Math.max(1, currentPage - Math.floor(maxPagesToShow / 2));
-  let endPage = Math.min(totalPages, startPage + maxPagesToShow - 1);
+  let endPage: number = Math.min(totalPages, startPage + maxPagesToShow - 1);
 
   if (endPage - startPage + 1 < maxPagesToShow) {
     startPage = Math.max(1, endPage - maxPagesToShow + 1);

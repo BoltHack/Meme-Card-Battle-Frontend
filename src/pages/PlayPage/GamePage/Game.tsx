@@ -82,6 +82,8 @@ interface Props {
 
 import { playFunctions } from "../Play/Play.tsx";
 
+import { GamePassiveScripts } from "../../../tools/global_scripts/GamePassiveScripts.tsx";
+
 import { SoundsPlayer } from "../../../tools/global_scripts/SoundsPlayer";
 import { SoundFunctions } from "../../../tools/global_scripts/SoundsPlayer.tsx";
 
@@ -831,6 +833,7 @@ export const GamePage = ({ game_type, game_key }: Props) => {
       </Helmet>
 
       <SoundsPlayer />
+      <GamePassiveScripts />
 
       {/* <button className={laser_styles["laser-btn"]} onClick={test}>
         ⚡ Запустить лазер

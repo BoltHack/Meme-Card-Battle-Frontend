@@ -32,14 +32,19 @@ interface CasePost {
 // }
 
 import { adminNavigator } from "../../AdminPanel/AdminPanel.tsx";
+import { Pagination } from "../../../../components/Pagination/Pagination.tsx";
 
 export const CaseListPage = () => {
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [totalPages, setTotalPages] = useState<number>(1);
+
   const [caseList, setCaseList] = useState<CasePost[]>([]);
 
   const [isCaseDelete, setIsCaseDelete] = useState<string | null>(null);
 
-  const { contentData, contentLoading, contentError } =
-    useContentRender(`/admin/case/list`);
+  const { contentData, contentLoading, contentError } = useContentRender(
+    `/admin/case/list?page=${currentPage}`,
+  );
 
   const handleRemoveCase = async (
     case_id: string,
@@ -78,9 +83,10 @@ export const CaseListPage = () => {
       return;
     }
 
-    console.log("contentData", contentData);
-
     setCaseList(contentData.renderData.cases);
+    setTotalPages(contentData.renderData.totalPages);
+
+    console.log("contentData", contentData);
   }, [contentData]);
 
   if (contentLoading) return <ContentLoading />;
@@ -165,6 +171,12 @@ export const CaseListPage = () => {
           <p>База данных кейсов пуста.</p>
         )}
       </section>
+
+      <Pagination
+        currentPage={currentPage}
+        setCurrentPage={setCurrentPage}
+        totalPages={totalPages}
+      />
 
       {isCaseDelete !== null && (
         <div className={styles["menu-wrapper"]}>

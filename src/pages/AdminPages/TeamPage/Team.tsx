@@ -13,12 +13,18 @@ interface TeamData {
   role: string;
 }
 
+import { Pagination } from "../../../components/Pagination/Pagination.tsx";
+
 export const TeamPage = () => {
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [totalPages, setTotalPages] = useState<number>(1);
+
   const [team, setTeam] = useState<TeamData[]>([]);
   const [actionsMenu, setActionsMenu] = useState<string | null>(null);
 
-  const { contentData, contentLoading, contentError } =
-    useContentRender(`/admin/team`);
+  const { contentData, contentLoading, contentError } = useContentRender(
+    `/admin/team?page=${currentPage}`,
+  );
 
   const toggleActionsMenu = (userId: string) => {
     if (actionsMenu === userId) {
@@ -29,13 +35,18 @@ export const TeamPage = () => {
   };
 
   useEffect(() => {
-    if (contentData && contentData?.renderData) {
-      setTimeout(() => {
-        setTeam(contentData?.renderData);
-
-        console.log("team", contentData?.renderData);
-      }, 0);
+    if (!contentData || !Array.isArray(contentData.renderData.staffList)) {
+      console.log(
+        "Данные еще не загрузились или структура не совпадает:",
+        contentData,
+      );
+      return;
     }
+
+    setTeam(contentData?.renderData.staffList);
+    setTotalPages(contentData.renderData.totalPages);
+
+    console.log("team", contentData?.renderData);
   }, [contentData]);
 
   if (contentLoading) return <ContentLoading />;
@@ -128,6 +139,12 @@ export const TeamPage = () => {
         {/*    </button>*/}
         {/*</div>*/}
       </div>
+
+      <Pagination
+        currentPage={currentPage}
+        setCurrentPage={setCurrentPage}
+        totalPages={totalPages}
+      />
     </div>
   );
 };

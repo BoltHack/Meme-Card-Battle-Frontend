@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 
 import styles from "./Card.AdminPanel.module.css";
@@ -46,21 +46,11 @@ import { CreateDocumentsPage } from "../DocumentsRedaction/CreateDocumentsPage/C
 import { DocumentsListPage } from "../DocumentsRedaction/DocumentsListPage/DocumentsList.tsx";
 import { EditDocumentsPage } from "../DocumentsRedaction/EditDocumentsPage/EditDocuments.tsx";
 import { EditCardPage } from "../CardRedaction/EditCardPage/EditCard.tsx";
+import { UserListPage } from "../UsersRedaction/UserList.tsx";
 
 interface titleSettings {
   title: string;
 }
-
-// type AdminPageType =
-//   | "ToolsPage"
-//   | "TeamPage"
-//   | "CardSettingsPage"
-//   | "BlogSettingsPage"
-//   | "LogsPage"
-//   | "SettingsPage"
-//   | "BlogListPage"
-//   | "CaseSettingsPage"
-//   | "CardListPage";
 
 let edit_id: string = "";
 
@@ -70,14 +60,12 @@ const BlogRedaction = [
   "blog:create",
   "blog:edit",
 ];
-
 const CardRedaction = [
   "card:settings",
   "card:list",
   "card:create",
   "card:edit",
 ];
-
 const CaseRedaction = [
   "case:settings",
   "case:list",
@@ -117,7 +105,8 @@ export const AdminPanelPage = ({ title }: titleSettings) => {
 
   useEffect(() => {
     adminNavigator.handleChangeTab = (tab: string) => {
-      // console.log("edit_id 1", edit_id);
+      window.history.replaceState(null, "", window.location.pathname);
+
       setActiveTab((prevTab) => {
         console.log("Предыдущая вкладка:", prevTab);
         console.log("Новая вкладка:", tab);
@@ -129,7 +118,7 @@ export const AdminPanelPage = ({ title }: titleSettings) => {
 
         return tab;
       });
-    };
+    };;
 
     return () => {
       adminNavigator.handleChangeTab = () => {};
@@ -185,6 +174,31 @@ export const AdminPanelPage = ({ title }: titleSettings) => {
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 </svg>
                 Команда (Админы)
+              </div>
+            </li>
+            <li>
+              <div
+                className={`${styles["menu-link"]} ${activeTab === "UserListPage" && styles["active"]}`}
+                onClick={() => setActiveTab("UserListPage")}
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="lucide lucide-users preview-icon"
+                >
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <circle cx="9" cy="7" r="4" />
+                </svg>
+                Список пользователей
               </div>
             </li>
             <li>
@@ -400,6 +414,7 @@ export const AdminPanelPage = ({ title }: titleSettings) => {
       <main className={styles["main-content"]}>
         {activeTab === "ToolsPage" && <ToolsPage setActiveTab={setActiveTab} />}
         {activeTab === "TeamPage" && <TeamPage />}
+        {activeTab === "UserListPage" && <UserListPage />}
 
         {activeTab === CardRedaction[0] && <CardSettingsPage />}
         {activeTab === CardRedaction[1] && <CardListPage />}

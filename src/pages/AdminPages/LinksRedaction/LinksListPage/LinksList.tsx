@@ -22,15 +22,20 @@ interface LinksPost {
 }
 
 import { adminNavigator } from "../../AdminPanel/AdminPanel.tsx";
+import { Pagination } from "../../../../components/Pagination/Pagination.tsx";
 
 export const LinksListPage = () => {
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [totalPages, setTotalPages] = useState<number>(1);
+
   const [linksType, setLinksType] = useState<string | "">("main");
   const [linksList, setLinksList] = useState<LinksPost[]>([]);
 
   const [isLinkDelete, setIsListDelete] = useState<string | null>(null);
 
-  const { contentData, contentLoading, contentError } =
-    useContentRender(`/admin/links/list`);
+  const { contentData, contentLoading, contentError } = useContentRender(
+    `/admin/links/list/${linksType}/?page=${currentPage}`,
+  );
 
   const handleRemoveLink = async (
     link_id: string,
@@ -61,7 +66,7 @@ export const LinksListPage = () => {
   };
 
   useEffect(() => {
-    if (!contentData || !Array.isArray(contentData.renderData)) {
+    if (!contentData || !Array.isArray(contentData.renderData.linkList)) {
       console.log(
         "Данные еще не загрузились или структура не совпадает:",
         contentData,
@@ -69,9 +74,10 @@ export const LinksListPage = () => {
       return;
     }
 
-    console.log("contentData", contentData);
+    setLinksList(contentData.renderData.linkList);
+    setTotalPages(contentData.renderData.totalPages);
 
-    setLinksList(contentData.renderData);
+    console.log("contentData", contentData);
   }, [contentData]);
 
   if (contentLoading) return <ContentLoading />;
@@ -116,10 +122,6 @@ export const LinksListPage = () => {
       <section className={styles["posts-grid-section"]}>
         {linksList && linksList.length > 0 ? (
           linksList
-            .filter(
-              (item) =>
-                item.main_priority === (linksType === "main" ? true : false),
-            )
             .sort((a, b) =>
               a.priority.toString().localeCompare(b.priority.toString()),
             )
@@ -181,6 +183,12 @@ export const LinksListPage = () => {
           <p>База данных кейсов пуста.</p>
         )}
       </section>
+
+      <Pagination
+        currentPage={currentPage}
+        setCurrentPage={setCurrentPage}
+        totalPages={totalPages}
+      />
 
       {isLinkDelete !== null && (
         <div className={styles["menu-wrapper"]}>

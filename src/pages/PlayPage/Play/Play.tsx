@@ -29,6 +29,8 @@ import { FriendListMenu } from "../FriendListMenu/Menu.tsx";
 
 import { ScreenClickPage } from "../ScreenClickPage/ScreenClick.tsx";
 
+import { GamePassiveScripts } from "../../../tools/global_scripts/GamePassiveScripts.tsx";
+
 import { SoundsPlayer } from "../../../tools/global_scripts/SoundsPlayer";
 import { SoundFunctions } from "../../../tools/global_scripts/SoundsPlayer.tsx";
 
@@ -457,18 +459,6 @@ export const PlayPage = () => {
     });
   }, []);
 
-  useEffect(() => {
-    const handleAction = (e: Event) => {
-      if (e.type === "contextmenu") e.preventDefault();
-    };
-
-    window.addEventListener("contextmenu", handleAction);
-
-    return () => {
-      window.removeEventListener("contextmenu", handleAction);
-    };
-  }, []);
-
   if (loading) return <LoadingPage />;
   if (error) return <ErrorPage error={error} />;
 
@@ -484,6 +474,7 @@ export const PlayPage = () => {
       </Helmet>
 
       <SoundsPlayer />
+      <GamePassiveScripts />
 
       {isGameFound && (
         <div

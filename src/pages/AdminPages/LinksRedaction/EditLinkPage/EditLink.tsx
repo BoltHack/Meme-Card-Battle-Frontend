@@ -18,13 +18,6 @@ interface LinkFormat {
   priority: number;
 }
 
-// import DOMPurify from "dompurify";
-
-// const cleanSvg = DOMPurify.sanitize(svgFromServer, {
-//   USE_PROFILES: { svg: true },
-// });
-// container.innerHTML = cleanSvg;
-
 interface ResponseProps {
   link_id: string;
 }
@@ -32,8 +25,6 @@ interface ResponseProps {
 import { adminNavigator } from "../../AdminPanel/AdminPanel.tsx";
 
 export const EditLinkPage = ({ link_id }: ResponseProps) => {
-  // const navigate = useNavigate();
-
   const { contentData, contentLoading, contentError } = useContentRender(
     `/admin/links/${link_id}/edit`,
   );

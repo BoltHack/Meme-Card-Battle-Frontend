@@ -1,26 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-// import { Helmet } from "react-helmet-async";
-// import toast from "react-hot-toast";
 
 import styles from "./Card.Main.module.css";
 
 import axios from "axios";
 axios.defaults.withCredentials = true;
-
-// import  "../../../api/api.ts";
-// import useContentRender from "../../../tools/ContentRender.ts";
-// import { LoadingPage } from "../../../components/LoadingPage/Loading.tsx";
-// import { ErrorPage } from "../../../components/ErrorPage/Error.tsx";
-
-// interface PlayerData {
-//   name: string;
-//   id: string;
-//   role: string;
-// }
-
-// interface TitleSettings {
-//   title: string;
-// }
 
 interface Props {
   isGameFound: boolean;
@@ -39,15 +22,9 @@ export const MainPage = ({ isGameFound }: Props) => {
     },
   };
 
-  // const navigate = useNavigate();
-
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // const { contentLoading, contentError } = useContentRender(
-  //   `/play/`,
-  // );
 
   const findGame = (type: string) => {
     SoundFunctions.PlaySound_Play("btn_click_v2");

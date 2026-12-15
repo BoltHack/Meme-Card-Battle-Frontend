@@ -9,6 +9,7 @@ axios.defaults.withCredentials = true;
 import useContentRender from "../../../../tools/ContentRender.ts";
 import { ErrorPage } from "../../../../components/ErrorPage/Error.tsx";
 import { ContentLoading } from "../../../../components/LoadingPage/ContentLoading.tsx";
+import toast from "react-hot-toast";
 
 interface HelpPost {
   id: string;
@@ -18,25 +19,18 @@ interface HelpPost {
 }
 
 import { adminNavigator } from "../../AdminPanel/AdminPanel.tsx";
-import toast from "react-hot-toast";
+import { Pagination } from "../../../../components/Pagination/Pagination.tsx";
 
-export const HelpListPage = () => {
+export const HelpListPage = () => {  
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [totalPages, setTotalPages] = useState<number>(1);
+
   const [helpList, setHelpList] = useState<HelpPost[]>([]);
   const [isItemDeleteMenu, setIsItemDeleteMenu] = useState<string | null>(null);
 
-  //   const initialBlogState = {
-  //     author: "",
-  //     title: "",
-  //     description: "",
-  //     cover: "",
-  //     category: "",
-  //     date: "",
-  //     id: "",
-  //   };
-  //   const [removeBlogData, setRemoveBlogData] = useState(initialBlogState);
-
-  const { contentData, contentLoading, contentError } =
-    useContentRender(`/admin/help/list`);
+  const { contentData, contentLoading, contentError } = useContentRender(
+    `/admin/help/list?page=${currentPage}`,
+  );
 
   const handleRemoveItem = async (
     removeId: string,
@@ -66,7 +60,7 @@ export const HelpListPage = () => {
   };
 
   useEffect(() => {
-    if (!contentData || !Array.isArray(contentData.renderData)) {
+    if (!contentData || !Array.isArray(contentData.renderData.helpList)) {
       console.log(
         "Данные еще не загрузились или структура не совпадает:",
         contentData,
@@ -74,9 +68,10 @@ export const HelpListPage = () => {
       return;
     }
 
-    console.log("data", contentData);
+    setHelpList(contentData.renderData.helpList);
+    setTotalPages(contentData.renderData.totalPages);
 
-    setHelpList(contentData.renderData);
+    console.log("data", contentData);
   }, [contentData]);
 
   if (contentLoading) return <ContentLoading />;
@@ -146,6 +141,12 @@ export const HelpListPage = () => {
           <p>База данных кейсов пуста.</p>
         )}
       </section>
+
+      <Pagination
+        currentPage={currentPage}
+        setCurrentPage={setCurrentPage}
+        totalPages={totalPages}
+      />
 
       {isItemDeleteMenu !== null && (
         <div className={styles["menu-wrapper"]}>
