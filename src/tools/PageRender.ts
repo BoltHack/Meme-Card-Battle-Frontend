@@ -2,16 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
-import { io, Socket } from "socket.io-client";
+import { io } from "socket.io-client";
 import Cookies from "js-cookie";
 
-// import api from "../api/api.ts";
-
 axios.defaults.withCredentials = true;
-
-// const socket: Socket = io(api.API_BACKEND_URL, {
-//   autoConnect: false,
-// });
 
 interface ErrorState {
   code: number;
@@ -30,13 +24,6 @@ export default function usePageRender<T extends Record<string, any>>(
 
   const [trigger, setTrigger] = useState(0);
 
-  // const socket = useMemo(() => {
-  //   return io(api.API_SOCKET_URL, {
-  //     autoConnect: false,
-  //     transports: ["websocket"],
-  //   });
-  // }, []);
-
   const socket = useMemo(() => {
     return io("/", {
       autoConnect: false,
@@ -53,14 +40,10 @@ export default function usePageRender<T extends Record<string, any>>(
   useEffect(() => {
     if (!isEnabled || !url) return;
 
-    const active_tab = sessionStorage.getItem("active_tab");
-
     const active_session = sessionStorage.getItem("active_session");
     const active_session_cookies = Cookies.get("active_session");
 
-    if (!active_session && !active_session_cookies && !active_tab) {
-      return;
-    }
+    if (!active_session && !active_session_cookies) return;
 
     const controller = new AbortController();
     setLoading(true);

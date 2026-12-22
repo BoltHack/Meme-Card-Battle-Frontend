@@ -165,14 +165,6 @@ export const LoginPage = ({
                 </div>
               </div>
             </div>
-
-            {/*<div className={styles["checkbox-container"]}>*/}
-            {/*    <div className={styles["checkbox-group"]}>*/}
-            {/*        <input type="checkbox" id="rememberMeCheckbox" />*/}
-            {/*        <label className={styles["remember-me"]} htmlFor="rememberMeCheckbox">Запомнить меня</label>*/}
-            {/*    </div>*/}
-            {/*    <Link to="/auth/forget-password" className={styles["forget-password"]}>Я забыл пароль</Link>*/}
-            {/*</div>*/}
           </div>
 
           <button className={styles["submit-btn"]} disabled={loader}>

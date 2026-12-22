@@ -218,10 +218,6 @@ export const RegisterPage = ({
             </a>
             .
           </p>
-
-          {/*<p className={styles["terms"]}>*/}
-          {/*    У вас уже есть аккаунт? <a href="#" onClick={() => toggleModal("login")}>Войти</a>*/}
-          {/*</p>*/}
         </div>
       </form>
     </>
