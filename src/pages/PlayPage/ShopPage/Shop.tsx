@@ -46,8 +46,8 @@ export const ShopPage = () => {
     useContentRender(`/play/shop`);
 
   const buyCase = async (case_id: string, case_quantity: string) => {
-    SoundFunctions.fixedVolumeSound("play", "btn_click_v5", 0.2);
-    SoundFunctions.PlaySound_Play("btn_click_v6");
+    SoundFunctions.fixedVolumeSound("button", "btn_click_v5", 0.2);
+    SoundFunctions.PlaySound("button", "btn_click_v6");
     setIsCaseLoading(case_id);
 
     const dataToSend = new FormData();
@@ -63,8 +63,12 @@ export const ShopPage = () => {
         },
       );
       if (response.status === 200) {
-        SoundFunctions.fixedVolumeSound("play", "successful_purchase", 0.5);
-        SoundFunctions.PlaySound_Play("success_notification");
+        SoundFunctions.fixedVolumeSound(
+          "notification",
+          "successful_purchase",
+          0.5,
+        );
+        SoundFunctions.PlaySound("notification", "success_notification");
         toast.success(response.data?.success);
         setIsCaseLoading(null);
         setShopData({
@@ -79,7 +83,11 @@ export const ShopPage = () => {
       setIsCaseLoading(null);
       const errorMessage = error?.response?.data.error;
       if (errorMessage) {
-        SoundFunctions.fixedVolumeSound("game", "error_notification", 0.4);
+        SoundFunctions.fixedVolumeSound(
+          "notification",
+          "error_notification",
+          0.4,
+        );
         toast.error(errorMessage);
         return;
       }
@@ -87,8 +95,8 @@ export const ShopPage = () => {
   };
 
   const closeMenu = () => {
-    SoundFunctions.PlaySound_Play("btn_click_v2");
-    SoundFunctions.fixedVolumeSound("play", "menu_close_v2", 0.4);
+    SoundFunctions.PlaySound("button", "btn_click_v2");
+    SoundFunctions.fixedVolumeSound("menu", "menu_close_v2", 0.4);
     setShopData(initialShopDataState);
   };
 

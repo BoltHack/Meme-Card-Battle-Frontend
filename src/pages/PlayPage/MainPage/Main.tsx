@@ -27,24 +27,24 @@ export const MainPage = ({ isGameFound }: Props) => {
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const findGame = (type: string) => {
-    SoundFunctions.PlaySound_Play("btn_click_v2");
+    SoundFunctions.PlaySound("button", "btn_click_v2");
     playFunctions.foundGame(type);
     setIsOpen(false);
   };
 
   const toggleMenu = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    SoundFunctions.fixedVolumeSound("play", "btn_click_v5", 0.2);
-    SoundFunctions.PlaySound_Play("btn_click_v6");
-    SoundFunctions.fixedVolumeSound("play", "menu_open", 0.2);
-    // SoundFunctions.fixedVolumeSound("play", "btn_click_v4", 0.5);
+    SoundFunctions.fixedVolumeSound("button", "btn_click_v5", 0.2);
+    SoundFunctions.PlaySound("button", "btn_click_v6");
+    SoundFunctions.fixedVolumeSound("menu", "menu_open", 0.1);
+    SoundFunctions.fixedVolumeSound("menu", "menu_open_v2", 1);
     setIsClosing(false);
     setIsOpen(true);
   };
   const closeMenu = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    SoundFunctions.PlaySound_Play("btn_click_v2");
-    SoundFunctions.fixedVolumeSound("play", "menu_close_v2", 0.4);
+    SoundFunctions.PlaySound("button", "btn_click_v2");
+    SoundFunctions.fixedVolumeSound("menu", "menu_close_v2", 0.4);
 
     setIsClosing(true);
     timeoutRef.current = window.setTimeout(() => {
@@ -130,7 +130,7 @@ export const MainPage = ({ isGameFound }: Props) => {
         <div
           className={`${styles["btn"]} ${styles["play-btn"]} ${styles[isGameFound ? "btn-disable" : ""]}`}
           onClick={isGameFound ? undefined : toggleMenu}
-          onMouseEnter={() => SoundFunctions.PlaySound_Play("element_move")}
+          onMouseEnter={() => SoundFunctions.PlaySound("play", "element_move")}
         >
           <div className={styles["play-card-mini-container"]}>
             <div className={styles["play-parallax-body"]}></div>
@@ -161,7 +161,7 @@ export const MainPage = ({ isGameFound }: Props) => {
         <div
           className={styles["btn"]}
           onClick={() => playFunctions.handleChangeTab("play:profile")}
-          onMouseEnter={() => SoundFunctions.PlaySound_Play("element_move")}
+          onMouseEnter={() => SoundFunctions.PlaySound("play", "element_move")}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -186,7 +186,7 @@ export const MainPage = ({ isGameFound }: Props) => {
         <div
           className={styles["btn"]}
           onClick={() => playFunctions.handleChangeTab("play:cases")}
-          onMouseEnter={() => SoundFunctions.PlaySound_Play("element_move")}
+          onMouseEnter={() => SoundFunctions.PlaySound("play", "element_move")}
         >
           <svg
             xmlns="http://w3.org"
@@ -210,7 +210,7 @@ export const MainPage = ({ isGameFound }: Props) => {
         <div
           className={styles["btn"]}
           onClick={() => playFunctions.handleChangeTab("play:shop")}
-          onMouseEnter={() => SoundFunctions.PlaySound_Play("element_move")}
+          onMouseEnter={() => SoundFunctions.PlaySound("play", "element_move")}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -235,7 +235,7 @@ export const MainPage = ({ isGameFound }: Props) => {
         <div
           className={styles["btn"]}
           onClick={() => playFunctions.handleChangeTab("play:settings")}
-          onMouseEnter={() => SoundFunctions.PlaySound_Play("element_move")}
+          onMouseEnter={() => SoundFunctions.PlaySound("play", "element_move")}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -254,7 +254,6 @@ export const MainPage = ({ isGameFound }: Props) => {
           </svg>
           <span>Настройки</span>
         </div>
-
       </div>
 
       {/* <div className={styles["actions-menu"]}>

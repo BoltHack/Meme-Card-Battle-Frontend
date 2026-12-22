@@ -27,7 +27,7 @@ export const GraphicsPage = () => {
   const handleCheckBoxCheck = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, checked } = e.target;
 
-    SoundFunctions.PlaySound_Play("value_change");
+    SoundFunctions.PlaySound("play", "value_change");
 
     setSettingsList((prev) => ({
       ...prev,

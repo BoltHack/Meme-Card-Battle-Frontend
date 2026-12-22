@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { ChangeEvent, useEffect, useState } from "react";
 
 import styles from "../AdminPanel/Card.AdminPanel.module.css";
 
@@ -14,17 +14,70 @@ interface UserData {
 }
 
 import { Pagination } from "../../../components/Pagination/Pagination.tsx";
+import axios from "axios";
 
-export const UserListPage = () => {  
+export const UserListPage = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [totalPages, setTotalPages] = useState<number>(1);
 
   const [users, setusers] = useState<UserData[]>([]);
   const [actionsMenu, setActionsMenu] = useState<string | null>(null);
+  const [actionType, setActionType] = useState<string | null>(null);
+  const [groupType, setGroupType] = useState<string | "give">("give");
+
+  const [userId, setUserId] = useState<string | null>(null);
+  const [formData, setFormData] = useState({
+    action_count: 0,
+  });
 
   const { contentData, contentLoading, contentError } = useContentRender(
     `/admin/user/list?page=${currentPage}`,
   );
+
+  const handleSetActionType = (type: string, userId: string) => {
+    setActionType(type);
+    setActionsMenu(null);
+    setUserId(userId);
+  };
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+
+    setFormData((prevState) => ({
+      ...prevState,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = async (
+    e: ChangeEvent<HTMLElement>,
+  ) => {
+    e.preventDefault();
+
+    const dataToSend = new FormData();
+
+    dataToSend.append("action_count", String(formData.action_count));
+
+    try {
+      const response = await axios.post(`/admin/user/${userId}/action/${groupType}`, dataToSend, {
+        withCredentials: true,
+      });
+
+      if (response.status === 200) {
+        setActionType(null);
+        setActionsMenu(null);
+        setUserId(null);
+        setGroupType("give");
+        setFormData({
+          action_count: 0
+        })
+      }
+
+      return response.data;
+    } catch (error: any) {
+      console.log("error", error);
+    }
+  };
 
   const toggleActionsMenu = (e: MouseEvent, userId: string) => {
     e.stopPropagation();
@@ -64,7 +117,7 @@ export const UserListPage = () => {
     console.log("users", contentData?.renderData);
     // if (contentData && contentData?.renderData.userList) {
     //   setTimeout(() => {
-        
+
     //   }, 0);
     // }
   }, [contentData]);
@@ -88,7 +141,7 @@ export const UserListPage = () => {
             return (
               <div
                 key={user.id}
-                className={`${styles["team-card"]} ${styles["admin"]}`}
+                className={`${styles["team-card"]} ${styles["user"]}`}
               >
                 {user.image.length > 0 ? (
                   <img
@@ -101,14 +154,33 @@ export const UserListPage = () => {
                   </div>
                 )}
                 <div className={styles["team-info"]}>
-                  <h3 className={styles["team-name"]}>
-                    {user.name}{" "}
-                    <span style={{ fontSize: "16px" }}>
-                      {user.id === contentData?.id && " (Вы)"}
-                    </span>
-                  </h3>
+                  <div className={styles["player-info"]}>
+                    <h3 className={styles["team-name"]}>
+                      {user.name}{" "}
+                      <span style={{ fontSize: "16px" }}>
+                        {user.id === contentData?.id && " (Вы)"}
+                      </span>
+                    </h3>
+                    {/* <span className={styles["is-user-banned"]}>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="lucide lucide-ban preview-icon"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M4.929 4.929 19.07 19.071" />
+                      </svg>
+                    </span> */}
+                  </div>
                   <span
-                    className={`${styles["role-badge"]} ${styles["admin-tag"]}`}
+                    className={`${styles["role-badge"]} ${styles["user-tag"]}`}
                   >
                     {user.role}
                   </span>
@@ -130,8 +202,18 @@ export const UserListPage = () => {
                   <div className={styles["actions-menu"]} data-actions-menu>
                     <div className={styles["actions-content"]}>
                       <ul>
-                        <li>Выдать опыт</li>
-                        <li>Заблокировать</li>
+                        <li onClick={() => handleSetActionType("xp", user.id)}>
+                          Выдать опыт
+                        </li>
+                        <li onClick={() => handleSetActionType("crystalls", user.id)}>
+                          Выдать кристаллы
+                        </li>
+                        <li onClick={() => handleSetActionType("coins", user.id)}>
+                          Выдать коины
+                        </li>
+                        <li onClick={() => handleSetActionType("ban", user.id)}>
+                          Заблокировать
+                        </li>
                       </ul>
                     </div>
                   </div>
@@ -149,6 +231,52 @@ export const UserListPage = () => {
         setCurrentPage={setCurrentPage}
         totalPages={totalPages}
       />
+
+      {actionType === "xp" ? (
+        <div className={styles["menu-wrapper"]}>
+          <div className={styles["action-menu"]}>
+            <h2>Выдать опыт</h2>
+            <div className={styles["action-options"]}>
+              <div className={styles["options-group"]}>
+                <div className={styles["group-type"]}>
+                  <label
+                    className={
+                      styles[groupType === "give" ? "group-selected" : ""]
+                    }
+                    onClick={() => setGroupType("give")}
+                  >
+                    Начисление
+                  </label>
+                  <label
+                    className={
+                      styles[groupType === "fix" ? "group-selected" : ""]
+                    }
+                    style={{ marginLeft: "auto" }}
+                    onClick={() => setGroupType("fix")}
+                  >
+                    Фиксированное количество
+                  </label>
+                </div>
+                <input
+                  type="number"
+                  name="action_count"
+                  id="action_count"
+                  onChange={handleChange}
+                  value={formData.action_count}
+                  placeholder="Заполните поле..."
+                  required
+                />
+              </div>
+            </div>
+            <br />
+            <div className={styles["action-menu-btn"]}>
+              <button onClick={handleSubmit}>Выдать</button>
+              <button onClick={() => setActionType(null)}>Отмена</button>
+            </div>
+            <br />
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 };

@@ -69,7 +69,7 @@ export const SettingsPage = () => {
   const handleSetActiveTab = (tab: string) => {
     if (tab === activeTab) return;
     SoundFunctions.fixedVolumeSound("play", "value_change", 0.2);
-    SoundFunctions.PlaySound_Play("btn_click");
+    SoundFunctions.PlaySound("button", "btn_click");
     setActiveTab(tab);
   };
 

@@ -164,7 +164,8 @@ export const CollectionPage = () => {
     if (category === cardsCategory) return;
 
     setCardsCategory(category);
-    SoundFunctions.PlaySound_Play("btn_click_v2");
+    SoundFunctions.fixedVolumeSound("button", "btn_click_v5", 0.2);
+    SoundFunctions.fixedVolumeSound("button", "btn_click_v2", 0.5);
   };
 
   useEffect(() => {
@@ -386,6 +387,9 @@ export const CollectionPage = () => {
                   className={`${
                     CardsDesign_styles["card-3d-wrapper"]
                   } ${CardsDesign_styles["card-3d-wrapper-anim"]}`}
+                  onMouseEnter={() =>
+                    SoundFunctions.fixedVolumeSound("card", "card_selection", 0.2)
+                  }
                 >
                   <div className={CardsDesign_styles["card-inner"]}>
                     <div

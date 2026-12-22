@@ -20,12 +20,11 @@ export const LoadingPage = () => {
     currentUrl.current !== null ? currentUrl.current : targetUrl!,
   );
 
-  const active_session = sessionStorage.getItem("active_session");
-  const active_session_cookies = Cookies.get("active_session");
-
   currentUrl.current = url;
 
   useEffect(() => {
+    setIsRefetch(false);
+
     const checkFetchStatus = setTimeout(() => {
       setIsRefetch(true);
     }, 5000);
@@ -34,11 +33,14 @@ export const LoadingPage = () => {
   }, [pageLocation.pathname]);
 
   useEffect(() => {
-    // if (!isRefetch || data && !loading) return;
     if (!isRefetch) return;
 
     const interval = setInterval(() => {
       refetch();
+
+      const active_session = sessionStorage.getItem("active_session");
+      const active_session_cookies = Cookies.get("active_session");
+
       if (!active_session && !active_session_cookies) {
         const session_id = crypto.randomUUID();
         sessionStorage.setItem("active_session", session_id);
@@ -46,7 +48,7 @@ export const LoadingPage = () => {
           expires: new Date(new Date().getTime() + 15 * 60 * 1000),
           path: "/",
           secure: true,
-          sameSite: "strict",
+          sameSite: "none",
         });
       }
     }, 5000);
@@ -59,6 +61,8 @@ export const LoadingPage = () => {
       navigate(0);
     }
   }, [data, loading]);
+
+  // if (data && !loading) return <Outlet context={{ data }} />;
 
   return (
     <div className={styles["body-wrapper"]}>
@@ -118,11 +122,7 @@ export const LoadingPage = () => {
 
         <div className={styles["epic-title"]}>
           <h1>MCB</h1>
-          <p>
-            {!active_session && !active_session_cookies
-              ? "Проверка браузера"
-              : "Загрузка данных"}
-          </p>
+          <p>{isRefetch ? "Проверка браузера" : "Загрузка данных"}</p>
           <div className={styles["loader"]}></div>
         </div>
       </div>

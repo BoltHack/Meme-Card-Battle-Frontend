@@ -107,7 +107,7 @@ export const Game_CardDesk = ({
   };
 
   const handleOpenCardsMenu = () => {
-    SoundFunctions.PlaySound_Play("btn_click_v2");
+    SoundFunctions.PlaySound("button", "btn_click_v2");
     GameFunctions.gameCards_menu(true);
   };
 
@@ -490,7 +490,7 @@ export const Game_CardDesk = ({
                             className={`${CardDesk_styles["hand-card"]} ${CardDesk_styles[`${card.rarity?.toLowerCase()}`]}`}
                             onMouseEnter={() =>
                               SoundFunctions.fixedVolumeSound(
-                                "game",
+                                "card",
                                 "card_selection",
                                 0.2,
                               )

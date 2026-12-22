@@ -25,16 +25,17 @@ export const AccountPage = () => {
 
   const handleSetMenuType = (menu: string) => {
     setMenuType(menu);
-    SoundFunctions.fixedVolumeSound("play", "btn_click_v5", 0.2);
-    SoundFunctions.PlaySound_Play("btn_click_v6");
-    SoundFunctions.fixedVolumeSound("play", "menu_open", 0.2);
+    SoundFunctions.fixedVolumeSound("button", "btn_click_v5", 0.2);
+    SoundFunctions.PlaySound("button", "btn_click_v6");
+    SoundFunctions.fixedVolumeSound("menu", "menu_open", 0.1);
+    SoundFunctions.fixedVolumeSound("menu", "menu_open_v2", 1);
   };
 
   const closeMenu = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
 
-    SoundFunctions.PlaySound_Play("btn_click_v2");
-    SoundFunctions.fixedVolumeSound("play", "menu_close_v2", 0.4);
+    SoundFunctions.PlaySound("button", "btn_click_v2");
+    SoundFunctions.fixedVolumeSound("menu", "menu_close_v2", 0.4);
 
     setIsClosing(true);
 
@@ -56,7 +57,7 @@ export const AccountPage = () => {
   const handleSubmit = async (e: ChangeEvent<HTMLButtonElement>) => {
     e.preventDefault();
 
-    SoundFunctions.PlaySound_Play("btn_click_v2");
+    SoundFunctions.PlaySound("button", "btn_click_v2");
     setIsLoading(true);
 
     const dataToSend = new FormData();
@@ -71,7 +72,7 @@ export const AccountPage = () => {
       });
 
       if (response.status === 200) {
-        SoundFunctions.PlaySound_Play("success_notification");
+        SoundFunctions.PlaySound("notification", "success_notification");
         toast.success(response.data.success);
         setMenuType(null);
         setIsLoading(false);
@@ -88,7 +89,11 @@ export const AccountPage = () => {
       console.log("error", error);
       const errorMessage = error?.response?.data.error;
       if (errorMessage) {
-        SoundFunctions.fixedVolumeSound("game", "error_notification", 0.4);
+        SoundFunctions.fixedVolumeSound(
+          "notification",
+          "error_notification",
+          0.4,
+        );
         toast.error(errorMessage);
       }
     }
@@ -99,7 +104,7 @@ export const AccountPage = () => {
   ) => {
     e.preventDefault();
 
-    SoundFunctions.PlaySound_Play("btn_click_v2");
+    SoundFunctions.PlaySound("button", "btn_click_v2");
     setIsLoading(true);
     try {
       const response = await axios.post("/auth/logout-all-accounts", {
@@ -107,7 +112,7 @@ export const AccountPage = () => {
       });
 
       if (response.status === 200) {
-        SoundFunctions.PlaySound_Play("success_notification");
+        SoundFunctions.PlaySound("notification", "success_notification");
         toast.success(response.data.success);
         setMenuType(null);
         setIsLoading(false);
@@ -120,7 +125,11 @@ export const AccountPage = () => {
       console.log("error", error);
       const errorMessage = error?.response?.data.error;
       if (errorMessage) {
-        SoundFunctions.fixedVolumeSound("game", "error_notification", 0.4);
+        SoundFunctions.fixedVolumeSound(
+          "notification",
+          "error_notification",
+          0.4,
+        );
         toast.error(errorMessage);
       }
     }
