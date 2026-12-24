@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Cookies from "js-cookie";
@@ -12,15 +12,10 @@ export const LoadingPage = () => {
   const pageLocation = useLocation();
 
   const [isRefetch, setIsRefetch] = useState<boolean | false>(false);
-  const currentUrl = useRef<string | null>(null);
 
   const targetUrl = isRefetch ? `/api${pageLocation.pathname}` : null;
 
-  const { data, loading, url, refetch } = usePageRender(
-    currentUrl.current !== null ? currentUrl.current : targetUrl!,
-  );
-
-  currentUrl.current = url;
+  const { data, loading, refetch } = usePageRender(targetUrl!);
 
   useEffect(() => {
     setIsRefetch(false);

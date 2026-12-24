@@ -157,5 +157,5 @@ export default function usePageRender<T extends Record<string, any>>(
     };
   }, [data, socket]);
 
-  return { data, loading, error, socket, url, refetch };
+  return { data, loading, error, socket, refetch };
 }

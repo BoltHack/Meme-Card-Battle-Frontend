@@ -216,7 +216,7 @@ export const PlayPage = () => {
 
   useEffect(() => {
     playFunctions.toggleFriendsMenu = (type: boolean) => {
-      SoundFunctions.fixedVolumeSound("play", "btn_click_v5", 0.2);
+      SoundFunctions.fixedVolumeSound("button", "btn_click_v5", 0.2);
       SoundFunctions.PlaySound("button", "btn_click_v6");
       if (type) {
         SoundFunctions.fixedVolumeSound("menu", "menu_open", 0.1);
