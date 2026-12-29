@@ -388,7 +388,11 @@ export const CollectionPage = () => {
                     CardsDesign_styles["card-3d-wrapper"]
                   } ${CardsDesign_styles["card-3d-wrapper-anim"]}`}
                   onMouseEnter={() =>
-                    SoundFunctions.fixedVolumeSound("card", "card_selection", 0.2)
+                    SoundFunctions.fixedVolumeSound(
+                      "card",
+                      "card_selection",
+                      0.2,
+                    )
                   }
                 >
                   <div className={CardsDesign_styles["card-inner"]}>

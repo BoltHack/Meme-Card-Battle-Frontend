@@ -2,9 +2,11 @@ import { ChangeEvent, useEffect, useState } from "react";
 
 import styles from "../AdminPanel/Card.AdminPanel.module.css";
 
+import axios from "axios";
 import useContentRender from "../../../tools/ContentRender.ts";
 import { ErrorPage } from "../../../components/ErrorPage/Error.tsx";
 import { ContentLoading } from "../../../components/LoadingPage/ContentLoading.tsx";
+import toast from "react-hot-toast";
 
 interface UserData {
   id: string;
@@ -14,7 +16,6 @@ interface UserData {
 }
 
 import { Pagination } from "../../../components/Pagination/Pagination.tsx";
-import axios from "axios";
 
 export const UserListPage = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -23,7 +24,7 @@ export const UserListPage = () => {
   const [users, setusers] = useState<UserData[]>([]);
   const [actionsMenu, setActionsMenu] = useState<string | null>(null);
   const [actionType, setActionType] = useState<string | null>(null);
-  const [groupType, setGroupType] = useState<string | "give">("give");
+  const [inputType, setInputType] = useState<string | "give">("give");
 
   const [userId, setUserId] = useState<string | null>(null);
   const [formData, setFormData] = useState({
@@ -40,6 +41,13 @@ export const UserListPage = () => {
     setUserId(userId);
   };
 
+  const handleResetActionType = () => {
+    setInputType("give");
+    setActionType(null);
+    setActionsMenu(null);
+    setUserId(null);
+  }
+
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
 
@@ -49,33 +57,42 @@ export const UserListPage = () => {
     }));
   };
 
-  const handleSubmit = async (
-    e: ChangeEvent<HTMLElement>,
-  ) => {
+  const handleSubmit = async (e: ChangeEvent<HTMLElement>) => {
     e.preventDefault();
 
     const dataToSend = new FormData();
 
+    dataToSend.append("action_type", String(actionType));
     dataToSend.append("action_count", String(formData.action_count));
 
     try {
-      const response = await axios.post(`/admin/user/${userId}/action/${groupType}`, dataToSend, {
-        withCredentials: true,
-      });
+      const response = await axios.post(
+        `/admin/user/${userId}/input/${inputType}`,
+        dataToSend,
+        {
+          withCredentials: true,
+        },
+      );
 
       if (response.status === 200) {
         setActionType(null);
         setActionsMenu(null);
         setUserId(null);
-        setGroupType("give");
+        setInputType("give");
         setFormData({
-          action_count: 0
-        })
+          action_count: 0,
+        });
+        toast.success(response.data.success);
       }
 
       return response.data;
     } catch (error: any) {
       console.log("error", error);
+      const errorMessage = error?.response?.data.error;
+      if (errorMessage) {
+        toast.error(errorMessage);
+        return;
+      }
     }
   };
 
@@ -205,10 +222,16 @@ export const UserListPage = () => {
                         <li onClick={() => handleSetActionType("xp", user.id)}>
                           Выдать опыт
                         </li>
-                        <li onClick={() => handleSetActionType("crystalls", user.id)}>
+                        <li
+                          onClick={() =>
+                            handleSetActionType("crystalls", user.id)
+                          }
+                        >
                           Выдать кристаллы
                         </li>
-                        <li onClick={() => handleSetActionType("coins", user.id)}>
+                        <li
+                          onClick={() => handleSetActionType("coins", user.id)}
+                        >
                           Выдать коины
                         </li>
                         <li onClick={() => handleSetActionType("ban", user.id)}>
@@ -241,18 +264,18 @@ export const UserListPage = () => {
                 <div className={styles["group-type"]}>
                   <label
                     className={
-                      styles[groupType === "give" ? "group-selected" : ""]
+                      styles[inputType === "give" ? "group-selected" : ""]
                     }
-                    onClick={() => setGroupType("give")}
+                    onClick={() => setInputType("give")}
                   >
                     Начисление
                   </label>
                   <label
                     className={
-                      styles[groupType === "fix" ? "group-selected" : ""]
+                      styles[inputType === "fix" ? "group-selected" : ""]
                     }
                     style={{ marginLeft: "auto" }}
-                    onClick={() => setGroupType("fix")}
+                    onClick={() => setInputType("fix")}
                   >
                     Фиксированное количество
                   </label>
@@ -270,8 +293,96 @@ export const UserListPage = () => {
             </div>
             <br />
             <div className={styles["action-menu-btn"]}>
-              <button onClick={handleSubmit}>Выдать</button>
-              <button onClick={() => setActionType(null)}>Отмена</button>
+              <button onClick={handleSubmit}>Выполнить</button>
+              <button onClick={handleResetActionType}>Отмена</button>
+            </div>
+            <br />
+          </div>
+        </div>
+      ) : actionType === "crystalls" ? (
+        <div className={styles["menu-wrapper"]}>
+          <div className={styles["action-menu"]}>
+            <h2>Выдать кристаллы</h2>
+            <div className={styles["action-options"]}>
+              <div className={styles["options-group"]}>
+                <div className={styles["group-type"]}>
+                  <label
+                    className={
+                      styles[inputType === "give" ? "group-selected" : ""]
+                    }
+                    onClick={() => setInputType("give")}
+                  >
+                    Начисление
+                  </label>
+                  <label
+                    className={
+                      styles[inputType === "fix" ? "group-selected" : ""]
+                    }
+                    style={{ marginLeft: "auto" }}
+                    onClick={() => setInputType("fix")}
+                  >
+                    Фиксированное количество
+                  </label>
+                </div>
+                <input
+                  type="number"
+                  name="action_count"
+                  id="action_count"
+                  onChange={handleChange}
+                  value={formData.action_count}
+                  placeholder="Заполните поле..."
+                  required
+                />
+              </div>
+            </div>
+            <br />
+            <div className={styles["action-menu-btn"]}>
+              <button onClick={handleSubmit}>Выполнить</button>
+              <button onClick={handleResetActionType}>Отмена</button>
+            </div>
+            <br />
+          </div>
+        </div>
+      ) : actionType === "coins" ? (
+        <div className={styles["menu-wrapper"]}>
+          <div className={styles["action-menu"]}>
+            <h2>Выдать коины</h2>
+            <div className={styles["action-options"]}>
+              <div className={styles["options-group"]}>
+                <div className={styles["group-type"]}>
+                  <label
+                    className={
+                      styles[inputType === "give" ? "group-selected" : ""]
+                    }
+                    onClick={() => setInputType("give")}
+                  >
+                    Начисление
+                  </label>
+                  <label
+                    className={
+                      styles[inputType === "fix" ? "group-selected" : ""]
+                    }
+                    style={{ marginLeft: "auto" }}
+                    onClick={() => setInputType("fix")}
+                  >
+                    Фиксированное количество
+                  </label>
+                </div>
+                <input
+                  type="number"
+                  name="action_count"
+                  id="action_count"
+                  onChange={handleChange}
+                  value={formData.action_count}
+                  placeholder="Заполните поле..."
+                  required
+                />
+              </div>
+            </div>
+            <br />
+            <div className={styles["action-menu-btn"]}>
+              <button onClick={handleSubmit}>Выполнить</button>
+              <button onClick={handleResetActionType}>Отмена</button>
             </div>
             <br />
           </div>

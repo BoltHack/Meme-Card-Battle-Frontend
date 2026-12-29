@@ -131,7 +131,7 @@ export const PlayPage = () => {
           player_id: data?.id,
         });
 
-        SoundFunctions.PlaySound("game", "game_searching_menu_open");
+        SoundFunctions.PlaySound("play", "game_searching_menu_open");
         gameFoundTimerStart();
       } else if (type === "cancel") {
         setIsGameSearchMenu(false);
@@ -146,7 +146,7 @@ export const PlayPage = () => {
           player_id: data?.id,
         });
 
-        SoundFunctions.PlaySound("game", "game_searching_menu_close");
+        SoundFunctions.PlaySound("play", "game_searching_menu_close");
       } else {
         setIsGameSearchMenu(false);
 
